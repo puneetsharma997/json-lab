@@ -144,7 +144,6 @@ export const toolNavigation = [
           "fake",
           "generate",
         ],
-        comingSoon: true,
       },
 
       {

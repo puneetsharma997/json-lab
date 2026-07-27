@@ -63,3 +63,12 @@ export const GENERATOR_DEFAULT_JSON = `{
     }
   ]
 }`;
+
+// default mock schema template for mock data generator
+export const MOCK_GENERATOR_DEFAULT_JSON = `{
+  "id": "string",
+  "name": "string",
+  "email": "string",
+  "role": "string",
+  "isActive": "boolean"
+}`;
