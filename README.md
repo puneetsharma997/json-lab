@@ -40,6 +40,13 @@ JSON Lab is an enterprise-grade web application built to handle complex JSON ope
 - **Split-Pane Visualization:** Left pane strictly for raw JSON input, right pane for instantly formatted, read-only matched payload outputs.
 - **Match Diagnostics:** Custom status bar dynamically computes and displays the exact number of matches found for the currently active query.
 
+### 🧪 Mock Data Generator (Utility)
+- **Smart Key Detection Engine:** Automatically maps standard JSON keys (e.g., `email`, `uuid`, `ip_address`, `avatar`) to realistic dummy data without requiring explicit types or syntax.
+- **Mustache Syntax Support:** Power users can utilize strict Faker templates (e.g., `{{finance.bitcoinAddress}}`) to enforce highly specific data generation.
+- **Deep Recursion Parsing:** Flawlessly traverses and populates deeply nested objects and arrays with appropriate mock data.
+- **Zero Server Compute:** 100% client-side distributed processing. Generates thousands of realistic records instantly in the browser without server bottlenecks.
+- **Custom Generation Controls:** Integrated Ant Design UI for precisely specifying row counts. Features automatic generation on initial template load, followed by manual trigger controls to prevent browser freezing during rapid template edits.
+
 ### 🌳 Visual Tree Mode
 - **Semantic Rendering:** View JSON as an interactive, collapsible tree hierarchy.
 - **Custom Theming:** Tree view colors are perfectly synced with the Monaco Editor's VS Code-like theme.
@@ -89,6 +96,7 @@ JSON Lab is an enterprise-grade web application built to handle complex JSON ope
 - **to-json-schema** (JSON Schema Draft-07 generation)
 - **json-schema-to-zod** (Zod validation schema generation)
 - **jsonpath-plus** (Advanced JSONPath evaluation engine)
+- **@faker-js/faker** (Industry-standard realistic mock data generation)
 
 ---
 
@@ -114,10 +122,14 @@ src/
 │   │   ├── components/       # Editor UI components (Toolbar, ValidationPanel, etc.)
 │   │   └── hooks/            # Granular hooks (Diffing, Formatting, File IO)
 │   └── utilities/            # Developer utilities and specialized tools
-│       └── jsonpath-tester/  # The core JSONPath Tester application
-│           ├── components/   # QueryInput, Workspace, Toolbar, Statusbar
-│           ├── hooks/        # usePathTesterLogic.js, Formatters, Exporters
-│           └── JSONPathTesterPage.jsx # Page wrapper for the utility tool
+│       ├── jsonpath-tester/  # The core JSONPath Tester application
+│       │   ├── components/   # QueryInput, Workspace, Toolbar, Statusbar
+│       │   ├── hooks/        # usePathTesterLogic.js, Formatters, Exporters
+│       │   └── JSONPathTesterPage.jsx
+│       └── mock-generator/   # The Mock Data Generator application
+│           ├── components/   # MockGeneratorWorkspace, Toolbar, Custom Inputs
+│           ├── hooks/        # useMockGeneratorLogic.js (Faker syntax & smart parsing)
+│           └── MockGeneratorPage.jsx
 ├── shared/                   # Reusable cross-feature modules
 │   ├── constants/            # Default JSON, Tool Mappings
 │   ├── hooks/                # Global hooks (useApp, useMounted, useResolvedTheme)
@@ -128,6 +140,7 @@ src/
     ├── converter.store.js    # Lightweight scratchpad state for converters
     ├── generator.store.js    # Context-aware generator state with auto-hydration
     ├── path-tester.store.js  # Persistent scratchpad for JSONPath inputs and queries
+    ├── mock-generator.store.js # Scratchpad for template inputs and generation preferences
     └── theme.store.js        # Global theme persistence
 ```
 
@@ -186,4 +199,4 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## 🔮 Future Scope (Planned Tools)
 
 As outlined in the `tool-navigation.js` configuration, JSON Lab is built to scale into a massive developer suite. Upcoming features include:
-- **Utilities:** Mock Data Generator, and Interactive Node Visualizer.
+- **Utilities:** Interactive Node Visualizer.
