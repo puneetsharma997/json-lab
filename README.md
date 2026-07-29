@@ -47,6 +47,13 @@ JSON Lab is an enterprise-grade web application built to handle complex JSON ope
 - **Zero Server Compute:** 100% client-side distributed processing. Generates thousands of realistic records instantly in the browser without server bottlenecks.
 - **Custom Generation Controls:** Integrated Ant Design UI for precisely specifying row counts. Features automatic generation on initial template load, followed by manual trigger controls to prevent browser freezing during rapid template edits.
 
+### 📊 JSON Visualizer (Interactive Graph)
+- **Semantic Node Rendering:** Converts complex JSON into beautiful, interactive node cards representing objects and arrays. Automatically detects hex/rgb color strings and renders inline visual color swatches.
+- **Auto-Layout Engine:** Powered by `dagre` to automatically calculate precise X/Y positions for all nodes. Supports dynamic switching between **Left-to-Right (LR)** and **Top-to-Bottom (TB)** layouts via an Ant Design selector.
+- **Bi-Directional Sync Magic:** Clicking on any visual graph node instantly highlights the exact corresponding text block in the Monaco Editor using AST offset mapping.
+- **Immersive Fullscreen Mode:** Toggle the canvas into a distraction-free, full-screen view (hiding headers and editors) to easily navigate and zoom through massive JSON structures.
+- **Split-Pane Workspace:** Resizable dual-pane interface with the source JSON editor on the left and the interactive React Flow canvas on the right.
+
 ### 🌳 Visual Tree Mode
 - **Semantic Rendering:** View JSON as an interactive, collapsible tree hierarchy.
 - **Custom Theming:** Tree view colors are perfectly synced with the Monaco Editor's VS Code-like theme.
@@ -82,6 +89,7 @@ JSON Lab is an enterprise-grade web application built to handle complex JSON ope
 - **Monaco Editor** / `@monaco-editor/react` (Text Editor)
 - **React Split Pane** (Resizable layouts)
 - **React JSON Tree** (Data visualization)
+- **React Flow (@xyflow/react)** (Interactive Node-Based Graph UI)
 
 **Data Processing & Diffing**
 - **diff** (Text-based diffing)
@@ -97,6 +105,7 @@ JSON Lab is an enterprise-grade web application built to handle complex JSON ope
 - **json-schema-to-zod** (Zod validation schema generation)
 - **jsonpath-plus** (Advanced JSONPath evaluation engine)
 - **@faker-js/faker** (Industry-standard realistic mock data generation)
+- **dagre** (Directed graph auto-layout engine for automatic x/y node positioning)
 
 ---
 
@@ -130,6 +139,10 @@ src/
 │           ├── components/   # MockGeneratorWorkspace, Toolbar, Custom Inputs
 │           ├── hooks/        # useMockGeneratorLogic.js (Faker syntax & smart parsing)
 │           └── MockGeneratorPage.jsx
+│       └── json-visualizer/   # The JSON Visualizer application
+│           ├── components/   # VisualizerWorkspace, FlowCanvas, ObjectCardNode
+│           ├── hooks/        # useVisualizerLogic.js (AST Parsing & Dagre Layout)
+│           └── JSONVisualizerPage.jsx
 ├── shared/                   # Reusable cross-feature modules
 │   ├── constants/            # Default JSON, Tool Mappings
 │   ├── hooks/                # Global hooks (useApp, useMounted, useResolvedTheme)
@@ -142,6 +155,7 @@ src/
     ├── path-tester.store.js  # Persistent scratchpad for JSONPath inputs and queries
     ├── mock-generator.store.js # Scratchpad for template inputs and generation preferences
     └── theme.store.js        # Global theme persistence
+    └── visualizer.store.js   # Stores raw input, directional preferences, and fullscreen state
 ```
 
 ### Architectural Highlights
@@ -194,9 +208,3 @@ yarn dev
 4. **Open the application**
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
----
-
-## 🔮 Future Scope (Planned Tools)
-
-As outlined in the `tool-navigation.js` configuration, JSON Lab is built to scale into a massive developer suite. Upcoming features include:
-- **Utilities:** Interactive Node Visualizer.
