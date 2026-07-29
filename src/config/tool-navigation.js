@@ -157,7 +157,6 @@ export const toolNavigation = [
           "visualize",
           "nodes",
         ],
-        comingSoon: true,
       },
     ],
   },

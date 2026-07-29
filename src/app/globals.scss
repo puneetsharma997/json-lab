@@ -35,6 +35,18 @@
   // Tree View Mode Colors (Light Mode)
   --key-color: #a31515;
   --value-color: #0451a5;
+
+  // Visualizer Nodes Colors (Light Mode) - Pastel Backgrounds & Dark Text
+  --node-root-bg: #d1fae5; // light green
+  --node-root-text: #065f46; // dark green
+  --node-lvl1-bg: #f3e8ff; // light purple
+  --node-lvl1-text: #7c3aed; // dark purple
+  --node-child1-bg: #ffedd5; // light orange
+  --node-child1-text: rgb(147, 67, 5); // dark orange
+  --node-child2-bg: #dbeafe; // light blue
+  --node-child2-text: #1e3a8a; // dark blue
+  --node-child3-bg: #fce7f3; // light pink
+  --node-child3-text: #9d174d; // dark pink
 }
 
 :root[data-theme="dark"] {
@@ -66,6 +78,18 @@
   // Tree View Mode Colors (Light Mode)
   --key-color: #9cdcfe;
   --value-color: #ce9178;
+
+  // Visualizer Nodes Colors (Dark Mode) - Darker Backgrounds & Pastel Text
+  --node-root-bg: #064e3b;
+  --node-root-text: #a7f3d0;
+  --node-lvl1-bg: #7c3aed;
+  --node-lvl1-text: #ddd6fe;
+  --node-child1-bg: rgb(147, 67, 5);
+  --node-child1-text: #ffedd5;
+  --node-child2-bg: #1e3a8a;
+  --node-child2-text: #dbeafe;
+  --node-child3-bg: #831843;
+  --node-child3-text: #fce7f3;
 }
 
 html,
@@ -115,4 +139,23 @@ textarea {
 
 .diff-added-line {
   background-color: rgba(34, 197, 94, 0.15) !important;
+}
+
+/* React flow toolbar overrides */
+.react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 0.4rem;
+}
+
+.react-flow__controls-button {
+  background-color: var(--bg-paper) !important;
+  fill: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--bg-hover) !important;
+    fill: var(--purple-text) !important;
+  }
 }

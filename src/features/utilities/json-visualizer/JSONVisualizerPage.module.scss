@@ -1,0 +1,23 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.workspaceContainer {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  height: calc(100vh - 220px);
+  background-color: var(--bg-paper);
+  transition: height 0.3s ease;
+}
+
+.workspaceContainerFullscreen {
+  height: calc(100vh - 120px);
+}

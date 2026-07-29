@@ -7,9 +7,10 @@
 import ConverterPage from "@/features/converters/ConverterPage";
 import GeneratorPage from "@/features/generators/GeneratorPage";
 import JsonEditorPage from "@/features/json-editor/JsonEditorPage";
-import ComingSoon from "../ui/ComingSoon/ComingSoon";
+// import ComingSoon from "../ui/ComingSoon/ComingSoon";
 import JSONPathTesterPage from "@/features/utilities/json-path-tester/JSONPathTesterPage";
 import MockDataGeneratorPage from "@/features/utilities/mock-data-generator/MockDataGenerator";
+import JSONVisualizerPage from "@/features/utilities/json-visualizer/JSONVisualizerPage";
 
 export const toolPagesMapping = {
   // editor
@@ -28,5 +29,5 @@ export const toolPagesMapping = {
   // utilities
   "json-path-tester": () => <JSONPathTesterPage />,
   "mock-data-generator": () => <MockDataGeneratorPage />,
-  "json-visualizer": () => <ComingSoon />,
+  "json-visualizer": () => <JSONVisualizerPage />,
 };

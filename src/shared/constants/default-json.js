@@ -72,3 +72,21 @@ export const MOCK_GENERATOR_DEFAULT_JSON = `{
   "role": "string",
   "isActive": "boolean"
 }`;
+
+// default json visualizer data
+export const VISUALIZER_DEFAULT_JSON = `{
+  "array": [
+    1,
+    2,
+    3
+  ],
+  "boolean": true,
+  "color": "gold",
+  "null": null,
+  "number": 123,
+  "object": {
+    "a": "b",
+    "c": "d"
+  },
+  "string": "Hello World"
+}`;

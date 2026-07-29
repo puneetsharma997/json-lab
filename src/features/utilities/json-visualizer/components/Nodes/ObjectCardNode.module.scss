@@ -1,0 +1,161 @@
+.cardContainer {
+  width: max-content;
+  min-width: 400px;
+  background-color: var(--bg-panel);
+  border-radius: 12px;
+  border: 1px solid var(--purple-text);
+  font-family: var(--font-mono);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: rgba(124, 58, 237, 0.3) 0px 6px 15px;
+  }
+
+  &.selected {
+    border-color: var(--purple-text);
+    box-shadow: rgba(124, 58, 237, 0.3) 0px 6px 15px;
+    transform: translateY(-2px);
+  }
+}
+
+/* node connection dots styling */
+.handle {
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-secondary);
+  border: 2px solid var(--bg-panel);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--purple-text);
+  }
+}
+
+.rowHandle {
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-secondary);
+  border: 2px solid var(--bg-panel);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--purple-text);
+  }
+}
+
+/* header section */
+.header {
+  padding: 0.5rem 3rem 0.5rem 1.6rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  gap: 2rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+
+  .label {
+    letter-spacing: 0.1rem;
+    font-size: 2rem;
+    font-weight: 500;
+    color: inherit;
+    white-space: nowrap;
+  }
+}
+
+/* body section containing the key-value table */
+.body {
+  background-color: var(--bg-paper);
+  letter-spacing: 0.1rem;
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+
+.dataTable {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+
+  .row {
+    border-bottom: 2px solid var(--border-color);
+    padding: 0.5rem 3rem 0.5rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    position: relative;
+
+    &:last-child {
+      border-bottom: none;
+      border-bottom-left-radius: 11px;
+      border-bottom-right-radius: 11px;
+    }
+  }
+
+  .key {
+    color: var(--purple-text);
+    padding: 6px 0;
+    font-size: 2rem;
+    white-space: nowrap;
+  }
+
+  .value {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    padding: 6px 0;
+    font-weight: 400;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .refText {
+    font-size: 1.8rem;
+  }
+}
+
+/* smart color swatch box */
+.colorSwatch {
+  display: inline-block;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+}
+
+.emptyState {
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px 0;
+  font-style: italic;
+}
+
+/* dynamic depth themes based on jsoncrack aesthetics */
+.themeRoot {
+  background-color: var(--node-root-bg);
+  color: var(--node-root-text);
+}
+
+.themeLevel1 {
+  background-color: var(--node-lvl1-bg);
+  color: var(--node-lvl1-text);
+}
+
+.themeChild1 {
+  background-color: var(--node-child1-bg);
+  color: var(--node-child1-text);
+}
+
+.themeChild2 {
+  background-color: var(--node-child2-bg);
+  color: var(--node-child2-text);
+}
+
+.themeChild3 {
+  background-color: var(--node-child3-bg);
+  color: var(--node-child3-text);
+}

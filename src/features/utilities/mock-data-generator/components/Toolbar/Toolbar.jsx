@@ -13,7 +13,7 @@ import { HiddenFileInput } from "./HiddenFileInput";
 import { useMockGeneratorStore } from "@/store/mock-generator.store";
 import { useMockGeneratorExporters } from "../../hooks/useMockGeneratorExporters";
 import { useMockGeneratorFormatters } from "../../hooks/useMockGeneratorFormatters";
-import { Button, InputNumber, Tooltip } from "antd";
+import { Button, InputNumber } from "antd";
 import { ArrowRight } from "lucide-react";
 import { useMockGeneratorLogic } from "../../hooks/useMockGeneratorLogic";
 
